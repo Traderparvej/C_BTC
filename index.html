@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💵 Auto Earning Links - US Style</title>
+<style>
+    body, html { margin:0; padding:0; font-family: 'Arial', sans-serif; background:#f7f9fc; color:#1a1a1a; }
+    a { color:#1a1a1a; text-decoration:none; }
+    
+    /* Hero Section */
+    .hero {
+        display:flex; flex-direction:column; align-items:center; justify-content:center;
+        height:100vh; text-align:center; background: #eef2f7;
+    }
+    .hero h1 { font-size:2.5rem; margin-bottom:15px; color:#0077cc; }
+    .hero p { font-size:1.2rem; margin-bottom:30px; color:#555; }
+    .hero .note { font-size:0.9rem; color:#888; margin-top:10px; }
+
+    /* Loader / Countdown */
+    .loader {
+        border: 6px solid #ddd;
+        border-top: 6px solid #0077cc;
+        border-radius: 50%;
+        width: 60px;
+        height: 60px;
+        animation: spin 1s linear infinite;
+        margin-bottom:20px;
+    }
+    @keyframes spin {
+        0% { transform: rotate(0deg);}
+        100% { transform: rotate(360deg);}
+    }
+    
+    /* Footer */
+    footer { position:absolute; bottom:15px; width:100%; text-align:center; color:#aaa; font-size:0.8rem; }
+</style>
+<script>
+const links = [
+    "https://apewirelessdiscard.com/b9ghj8x9c5?key=6adf38143fe1fd1ac40d77d0d6df14e1",
+    "https://apewirelessdiscard.com/pmbt2qfgpa?key=9ff39a55951734e62f164359d1f9994c",
+    "https://apewirelessdiscard.com/iup0wrut?key=ed4aa642ddb6c9ba0a6aba61740632eb",
+    "https://apewirelessdiscard.com/g0fp2mq4u?key=9518df7b284382b271fb3dbbb288c89e",
+    "https://apewirelessdiscard.com/jagnvf8y95?key=2a58c7144fbb98c6cfd0ccd374cef142"
+];
+
+let index = 0;
+function startAutoOpen() {
+    setInterval(() => {
+        window.open(links[index], "_blank");
+        index++;
+        if(index >= links.length){ index=0; }
+    }, 5000);
+}
+
+window.onload = startAutoOpen;
+</script>
+</head>
+<body>
+<div class="hero">
+    <h1>💵 Your Auto Earning Links Are Ready!</h1>
+    <p>Links will open automatically in new tabs every 5 seconds. Keep this page open.</p>
+    <div class="loader"></div>
+    <p class="note">Make sure popups are allowed for best experience.</p>
+</div>
+<footer>© 2026 US Earning Platform</footer>
+</body>
+</html>
