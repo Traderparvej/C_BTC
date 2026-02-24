@@ -25,17 +25,17 @@ const links = [
 let index = 0;
 
 function changeLink() {
-    window.location.replace(links[index]); // same tab replace, avoids history stacking
+    window.location.replace(links[index]); // same tab replace
     index++;
     if(index >= links.length) index = 0; // loop
 }
 
-// প্রথম লিংক ৫ সেকেন্ড পর
+// প্রথম লিংক ২ সেকেন্ড পরে, তারপর ৫ সেকেন্ড interval
 window.onload = function() {
     setTimeout(() => {
         changeLink();
-        setInterval(changeLink, 5000); // এরপর ৫ সেকেন্ড interval
-    }, 5000);
+        setInterval(changeLink, 5000); // interval
+    }, 2000); // 2 seconds delay
 };
 </script>
 </head>
