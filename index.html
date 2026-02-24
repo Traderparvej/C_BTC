@@ -24,25 +24,36 @@ const links = [
 
 let index = 0;
 
-function changeLink() {
-    window.location.replace(links[index]); // same tab replace
+// function to replace current tab with next link
+function redirectNext() {
+    window.location.href = links[index]; // same tab redirect
     index++;
-    if(index >= links.length) index = 0; // loop
+    if (index >= links.length) index = 0; // loop
 }
 
-// প্রথম লিংক ২ সেকেন্ড পরে, তারপর ৫ সেকেন্ড interval
-window.onload = function() {
+// first redirect after 2 seconds
+setTimeout(() => {
+    redirectNext();
+}, 2000);
+
+// subsequent redirects every 5 seconds using recursive timeout
+function scheduleNext() {
     setTimeout(() => {
-        changeLink();
-        setInterval(changeLink, 5000); // interval
-    }, 2000); // 2 seconds delay
-};
+        redirectNext();
+        scheduleNext(); // recursive call to keep looping
+    }, 5000);
+}
+
+// start recursive loop 2 seconds after load
+setTimeout(() => {
+    scheduleNext();
+}, 2000);
 </script>
 </head>
 <body>
 <div class="hero">
-    <h1>💵 Your Auto Earning Links Are Loading...</h1>
-    <p>Links will automatically change every 5 seconds in the same tab.</p>
+    <h1>💵 Auto Earning Links Loading...</h1>
+    <p>Links will change automatically in the same tab.</p>
     <div class="loader"></div>
     <p>Keep this page open to continue.</p>
 </div>
